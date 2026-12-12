@@ -1175,6 +1175,25 @@ dialog.sheet .icon-btn {
   align-items: center;
 }
 
+.installer-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-75);
+}
+
+.installer-choices .btn-msi {
+  background-color: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.installer-choices .btn-msi:hover {
+  background-color: var(--band-alt-card);
+  border-color: var(--accent-solid);
+  box-shadow: none;
+}
+
 .status-note {
   color: var(--accent);
   min-height: 20px;
@@ -1947,7 +1966,7 @@ dialog.sheet::backdrop {
         </svg>
       </button>
 
-      <a class="btn-sq-nav" data-store="windows" href="#download">
+      <a class="btn-sq-nav" href="#download">
         Get Musiko
       </a>
 
@@ -1976,7 +1995,7 @@ dialog.sheet::backdrop {
       <a class="mobile-nav-link heading-4" href="#faq">FAQ</a>
     </div>
     <div class="mobile-nav-item" style="--stagger: 240ms;">
-      <a class="btn-primary button-md" data-store="windows" href="#download">Download for Windows</a>
+      <a class="btn-primary button-md" href="#download">Download for Windows</a>
     </div>
     <div class="mobile-nav-item" style="--stagger: 300ms;">
       <a class="inline-link body-5" data-store="web" href="https://musikoone.vercel.app/">Open in browser</a>
@@ -2009,7 +2028,7 @@ dialog.sheet::backdrop {
         Your music<br>made <em>yours.</em>
       </h1>
 
-      <a class="sq-hero-cta hero-anim" style="--hd: 140ms;" data-store="windows" href="#download">
+      <a class="sq-hero-cta hero-anim" style="--hd: 140ms;" href="#download">
         Download for Windows
       </a>
 
@@ -2415,17 +2434,22 @@ dialog.sheet::backdrop {
         <div class="classical-rule" aria-hidden="true"><span class="classical-star">&#10022;</span></div>
         <span class="caption-3 section-kicker"><span class="serif-num">VI.</span>Ready to listen</span>
         <h2 class="heading-2">Start playing in a <em>minute.</em></h2>
-        <p class="body-3 final-cta-sub">Download Musiko for Windows or launch it directly in your browser. Add your music folder, explore the catalog, and make the player yours.</p>
+        <p class="body-3 final-cta-sub">Choose an EXE or MSI installer for 64-bit Windows, or open Musiko in your browser.</p>
 
         <div class="hero-cta-group">
-          <a class="btn-primary button-md" data-store="windows" href="#download">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3v12"/>
-              <path d="m7 10 5 5 5-5"/>
-              <path d="M4 19h16"/>
-            </svg>
-            <span data-primary-label>Download for Windows</span>
-          </a>
+          <div class="installer-choices">
+            <a class="btn-primary button-md" href="https://musikoone.vercel.app/downloads/Musiko-Setup-Apollo.exe" download>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12"/>
+                <path d="m7 10 5 5 5-5"/>
+                <path d="M4 19h16"/>
+              </svg>
+              Download EXE (x64)
+            </a>
+            <a class="btn-primary button-md btn-msi" href="https://musikoone.vercel.app/downloads/Musiko-Setup-x64.msi" download>
+              Download MSI (x64)
+            </a>
+          </div>
 
           <a class="inline-link caption-1" data-store="web" href="https://musikoone.vercel.app/">
             <span>Open Musiko in browser</span>
@@ -2497,12 +2521,6 @@ dialog.sheet::backdrop {
 </dialog>
 
   <script>
-/* Update these URLs whenever you publish a new installer or hosted build. */
-var LINKS = {
-  windows: "Musiko-Setup-Apollo.exe",
-  web: "https://musikoone.vercel.app/"
-};
-
 (function () {
   var doc = document;
   var root = doc.documentElement;
@@ -2517,24 +2535,9 @@ var LINKS = {
     });
   }
 
-  var storeNames = { windows: "Windows installer", web: "browser app" };
-  doc.querySelectorAll("[data-store]").forEach(function (el) {
-    var key = el.getAttribute("data-store");
-    var url = LINKS[key];
-    if (url) {
-      el.setAttribute("href", url);
-      if (key === "windows") {
-        el.setAttribute("download", "");
-      } else {
-        el.setAttribute("target", "_blank");
-        el.setAttribute("rel", "noopener noreferrer");
-      }
-    } else {
-      el.addEventListener("click", function (e) {
-        e.preventDefault();
-        setStatus("The " + storeNames[key] + " link is not configured yet.");
-      });
-    }
+  doc.querySelectorAll('[data-store="web"]').forEach(function (el) {
+    el.setAttribute("target", "_blank");
+    el.setAttribute("rel", "noopener noreferrer");
   });
 
   if (!/Windows/i.test(navigator.userAgent || "")) {
